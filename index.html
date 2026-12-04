@@ -186,6 +186,74 @@
         <div id="ruleRevealTrans" class="hidden text-sm font-semibold text-emerald-800 pt-1 border-t border-emerald-200/80"></div>
       </div>
     </section>
+
+    <!-- Collapsible Teacher Customizer & Class Link (?c=) Drawer -->
+    <section class="no-print bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <button id="btnToggleCustom" type="button" aria-expanded="false" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">👩‍🏫</span>
+          <div>
+            <span class="text-sm sm:text-base font-extrabold text-slate-800 block">Teacher Customizer &amp; Class Link (?c=)</span>
+            <span class="text-xs text-slate-500">Add your own ✅ YES sentences, ❌ NO sentences, test items, and grammar rule</span>
+          </div>
+        </div>
+        <span id="customDrawerArrow" class="text-slate-400 font-bold text-sm">▼</span>
+      </button>
+
+      <div id="customDrawerBody" class="hidden px-5 pb-6 pt-3 border-t border-slate-100 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="tcTitle" class="block text-xs font-extrabold text-slate-700 mb-1">Concept Title</label>
+            <input id="tcTitle" type="text" placeholder="e.g., Custom: was vs. were" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="tcRule" class="block text-xs font-extrabold text-slate-700 mb-1">Discovered Rule (Revealed in Step 3)</label>
+            <input id="tcRule" type="text" placeholder="e.g., Use 'was' for one (She was) and 'were' for two or more (They were)." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="tcYes" class="block text-xs font-extrabold text-emerald-900 mb-1">✅ YES Sentences (Correct English, 1 per line)</label>
+            <textarea id="tcYes" rows="3" placeholder="She was at school yesterday.&#10;They were at school yesterday.&#10;I was tired after class." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+          <div>
+            <label for="tcNo" class="block text-xs font-extrabold text-rose-900 mb-1">❌ NO Sentences (Incorrect English, 1 per line)</label>
+            <textarea id="tcNo" rows="3" placeholder="She were at school yesterday.&#10;They was at school yesterday.&#10;I were tired after class." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="tcTest" class="block text-xs font-extrabold text-slate-700 mb-1">Step 2 Test Sentences (1 per line, prefix with YES: or NO:)</label>
+            <textarea id="tcTest" rows="3" placeholder="YES: He was happy to help.&#10;NO: He were happy to help.&#10;YES: We were on the bus." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+          <div class="space-y-2.5">
+            <div>
+              <label for="tcQuestion" class="block text-xs font-extrabold text-slate-700 mb-1">Step 3 Rule Question</label>
+              <input id="tcQuestion" type="text" placeholder="e.g., When do we use 'was' instead of 'were'?" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="tcRightOpt" class="block text-xs font-extrabold text-emerald-900 mb-1">Correct Answer Choice</label>
+              <input id="tcRightOpt" type="text" placeholder="e.g., With I, he, she, it, or ONE person/thing." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="tcWrongOpt" class="block text-xs font-extrabold text-slate-700 mb-1">Distractor Answer Choice</label>
+              <input id="tcWrongOpt" type="text" placeholder="e.g., With we, you, they, or plural nouns." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button id="btnApplyCustom" type="button" class="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+            🔗 Load &amp; Copy Class Link (?c=)
+          </button>
+          <button id="btnFillCustomSample" type="button" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+            Fill Sample Concept
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Printable Student Progress Report Modal -->
@@ -892,6 +960,7 @@
       lang: 'en',
       speechRate: 1.0,
       caseIdx: 0,
+      customConcept: null,
       sorted: {},
       selectedIdx: null,
       draggedIdx: null,
@@ -909,6 +978,12 @@
       var qp = new URLSearchParams(window.location.search);
       if (qp.get('level') === 'older') st.level = 'older';
       if (qp.get('lang') && UI_TEXT[qp.get('lang')]) st.lang = qp.get('lang');
+      if (qp.get('c')) {
+        var decoded = JSON.parse(decodeURIComponent(escape(atob(qp.get('c')))));
+        if (decoded && decoded.title && Array.isArray(decoded.yes) && Array.isArray(decoded.no)) {
+          st.customConcept = decoded;
+        }
+      }
     } catch (e) {}
 
     function save() {
@@ -945,8 +1020,13 @@
       } catch (e) {}
     }
 
+    function getConceptList() {
+      var base = CONCEPTS[st.level];
+      return st.customConcept ? [st.customConcept].concat(base) : base;
+    }
+
     function getCurrentConcept() {
-      var list = CONCEPTS[st.level];
+      var list = getConceptList();
       return list[st.caseIdx] || list[0];
     }
 
@@ -998,7 +1078,7 @@
         ? 'px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-indigo-800 shadow-sm transition'
         : 'px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
 
-      var list = CONCEPTS[st.level];
+      var list = getConceptList();
       var c = getCurrentConcept();
       var trRule = (st.lang !== 'en' && RULE_TRANS[c.id] && RULE_TRANS[c.id][st.lang]) ? RULE_TRANS[c.id][st.lang] : null;
 
@@ -1286,6 +1366,102 @@
       renderReportModal();
       render();
       showToast('🗑️ Student progress log cleared.');
+    };
+
+    // Teacher Customizer (?c=) Handlers
+    function copyShareUrl(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function() { fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('btnToggleCustom').onclick = function() {
+      var body = document.getElementById('customDrawerBody');
+      var arrow = document.getElementById('customDrawerArrow');
+      var isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      this.setAttribute('aria-expanded', String(isHidden));
+      arrow.textContent = isHidden ? '▲' : '▼';
+    };
+
+    document.getElementById('btnFillCustomSample').onclick = function() {
+      document.getElementById('tcTitle').value = 'Custom: was vs. were';
+      document.getElementById('tcYes').value = 'She was at school yesterday.\nThey were at school yesterday.\nI was tired after class.';
+      document.getElementById('tcNo').value = 'She were at school yesterday.\nThey was at school yesterday.\nI were tired after class.';
+      document.getElementById('tcTest').value = 'YES: He was happy to help.\nNO: He were happy to help.\nYES: We were on the bus.\nNO: We was on the bus.';
+      document.getElementById('tcQuestion').value = 'When do we use "was" instead of "were"?';
+      document.getElementById('tcRightOpt').value = 'With I, he, she, it, or ONE person/thing.';
+      document.getElementById('tcWrongOpt').value = 'With we, you, they, or two or more things.';
+      document.getElementById('tcRule').value = 'Rule Discovered: Use "was" for ONE (She was, I was) and "were" for TWO OR MORE (They were, We were)!';
+    };
+
+    document.getElementById('btnApplyCustom').onclick = function() {
+      var title = document.getElementById('tcTitle').value.trim();
+      var yesList = document.getElementById('tcYes').value.split('\n').map(function(s) { return s.trim(); }).filter(Boolean);
+      var noList = document.getElementById('tcNo').value.split('\n').map(function(s) { return s.trim(); }).filter(Boolean);
+      var rawTests = document.getElementById('tcTest').value.split('\n').map(function(s) { return s.trim(); }).filter(Boolean);
+      var qText = document.getElementById('tcQuestion').value.trim() || 'What rule makes the ✅ YES sentences correct?';
+      var rightOpt = document.getElementById('tcRightOpt').value.trim();
+      var wrongOpt = document.getElementById('tcWrongOpt').value.trim() || 'Only at the end of a question.';
+      var ruleText = document.getElementById('tcRule').value.trim() || ('Rule Discovered: ' + rightOpt);
+
+      if (!title || yesList.length === 0 || noList.length === 0 || rawTests.length === 0 || !rightOpt) {
+        showToast('Please fill in the title, ✅ YES sentences, ❌ NO sentences, test sentences, and correct rule.');
+        return;
+      }
+
+      var testItems = rawTests.map(function(line) {
+        if (/^NO\s*:/i.test(line)) {
+          return { text: line.replace(/^NO\s*:\s*/i, '').trim(), cat: 'no' };
+        }
+        return { text: line.replace(/^YES\s*:\s*/i, '').trim(), cat: 'yes' };
+      });
+
+      var customObj = {
+        id: 'custom_' + Date.now(),
+        short: '👩‍🏫 Custom',
+        title: title,
+        prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect). What pattern separates them?',
+        yes: yesList,
+        no: noList,
+        test: testItems,
+        q: qText,
+        opts: [rightOpt, wrongOpt],
+        ans: 0,
+        rule: ruleText
+      };
+
+      st.customConcept = customObj;
+      st.caseIdx = 0;
+      st.sorted = {};
+      st.selectedIdx = null;
+      st.ruleSolved = false;
+      render();
+
+      try {
+        var encoded = btoa(unescape(encodeURIComponent(JSON.stringify(customObj))));
+        var url = new URL(window.location.href);
+        url.searchParams.set('level', st.level);
+        url.searchParams.set('lang', st.lang);
+        url.searchParams.set('c', encoded);
+        window.history.replaceState({}, '', url.toString());
+        copyShareUrl(url.toString());
+        showToast('🔗 Custom concept loaded & Class Link (?c=) copied!');
+      } catch (e) {
+        showToast('👩‍🏫 Custom concept loaded!');
+      }
     };
 
     render();
