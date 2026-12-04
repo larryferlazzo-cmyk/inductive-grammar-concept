@@ -128,7 +128,7 @@
         <!-- YES Exemplars -->
         <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-4">
           <div class="text-xs font-extrabold uppercase tracking-wide text-emerald-950 mb-3 flex items-center justify-between">
-            <span>✅ YES Examples (Follow the Pattern)</span>
+            <span>✅ YES Examples (Correct English)</span>
             <span class="bg-white/90 text-emerald-800 px-2.5 py-0.5 rounded-full text-[11px]">🔊 Tap</span>
           </div>
           <div id="yesExamples" class="space-y-2.5"></div>
@@ -137,7 +137,7 @@
         <!-- NO Contrast Exemplars -->
         <div class="bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-4">
           <div class="text-xs font-extrabold uppercase tracking-wide text-rose-950 mb-3 flex items-center justify-between">
-            <span>❌ NO Examples (Different Pattern)</span>
+            <span>❌ NO Examples (Incorrect English)</span>
             <span class="bg-white/90 text-rose-800 px-2.5 py-0.5 rounded-full text-[11px]">🔊 Tap</span>
           </div>
           <div id="noExamples" class="space-y-2.5"></div>
@@ -149,7 +149,7 @@
     <section class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm">
       <div class="mb-4">
         <span id="uiStep2Badge" class="inline-block text-xs font-extrabold uppercase text-teal-700 bg-teal-50 px-3 py-1 rounded-full mb-1">Step 2 • Test Your Idea</span>
-        <h3 id="uiSortHeading" class="text-lg sm:text-xl font-extrabold text-slate-900">Drag or Tap Each New Sentence into ✅ YES or ❌ NO</h3>
+        <h3 id="uiSortHeading" class="text-lg sm:text-xl font-extrabold text-slate-900">Drag or Tap Each New Sentence into ✅ YES (Correct) or ❌ NO (Incorrect)</h3>
       </div>
 
       <!-- Unsorted Mystery Sentences -->
@@ -159,7 +159,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div id="dropYes" role="button" tabindex="0" class="cursor-pointer text-left bg-emerald-50 hover:bg-emerald-100/80 border-2 border-emerald-300 rounded-2xl p-4 transition focus:outline-none focus:ring-2 focus:ring-emerald-500">
           <div class="flex items-center justify-between mb-2.5">
-            <span class="font-extrabold text-emerald-950 text-sm">✅ Belongs in YES</span>
+            <span class="font-extrabold text-emerald-950 text-sm">✅ YES (Correct English)</span>
             <span id="uiTapDropYes" class="text-xs font-bold text-emerald-800 bg-white px-3 py-1 rounded-full shadow-2xs">Drag or Tap Here</span>
           </div>
           <div id="sortedYesList" class="space-y-2 min-h-[42px]"></div>
@@ -167,7 +167,7 @@
 
         <div id="dropNo" role="button" tabindex="0" class="cursor-pointer text-left bg-rose-50 hover:bg-rose-100/80 border-2 border-rose-300 rounded-2xl p-4 transition focus:outline-none focus:ring-2 focus:ring-rose-500">
           <div class="flex items-center justify-between mb-2.5">
-            <span class="font-extrabold text-rose-950 text-sm">❌ Belongs in NO</span>
+            <span class="font-extrabold text-rose-950 text-sm">❌ NO (Incorrect English)</span>
             <span id="uiTapDropNo" class="text-xs font-bold text-rose-800 bg-white px-3 py-1 rounded-full shadow-2xs">Drag or Tap Here</span>
           </div>
           <div id="sortedNoList" class="space-y-2 min-h-[42px]"></div>
@@ -494,34 +494,35 @@
     };
 
     // 12 Beginning ELL Concept Attainment Grammar Topics (Kids K-4 & Older 5+)
+    // Every concept puts CORRECT usage under ✅ YES and INCORRECT usage under ❌ NO.
     var CONCEPTS = {
       kids: [
         {
           id: 'g1', short: '1. a vs. an', title: 'Concept 1: "a" vs. "an"',
-          prompt: 'Tap each sentence to listen. Why do the ✅ YES sentences use "an"?',
-          yes: ['I eat an apple.', 'She has an umbrella.', 'He sees an elephant.'],
-          no: ['I eat a banana.', 'She has a book.', 'He sees a dog.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect). Why are the ✅ YES sentences right and the ❌ NO sentences wrong?',
+          yes: ['I eat an apple.', 'She has a book.', 'He sees an elephant.', 'We ride a yellow bus.'],
+          no: ['I eat a apple.', 'She has an book.', 'He sees a elephant.', 'We ride an yellow bus.'],
           test: [
             { text: 'We see an orange cat.', cat: 'yes' },
-            { text: 'We see a yellow bus.', cat: 'no' },
-            { text: 'He draws an egg.', cat: 'yes' },
-            { text: 'She holds a red cup.', cat: 'no' }
+            { text: 'We see a orange cat.', cat: 'no' },
+            { text: 'She holds a red cup.', cat: 'yes' },
+            { text: 'He draws a egg.', cat: 'no' }
           ],
           q: 'When do we use "an" instead of "a"?',
           opts: ['Before a word starting with a vowel sound (a, e, i, o, u).', 'Before any long word.', 'Only at the end of a question.'],
           ans: 0,
-          rule: 'Rule Discovered: Use "an" before a vowel sound (an apple, an egg) and "a" before a consonant sound (a book, a dog)!'
+          rule: 'Rule Discovered: Use "an" before a vowel sound (an apple, an egg) and "a" before a consonant sound (a book, a red cup)!'
         },
         {
           id: 'g2', short: '2. is vs. are', title: 'Concept 2: "is" vs. "are"',
-          prompt: 'Compare ✅ YES and ❌ NO. Who uses "is" and who uses "are"?',
-          yes: ['The dog is happy.', 'She is in class.', 'My hat is red.'],
-          no: ['The dogs are happy.', 'They are in class.', 'My hats are red.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect). When do we use "is" vs. "are"?',
+          yes: ['The dog is happy.', 'The dogs are happy.', 'She is in class.', 'They are in class.'],
+          no: ['The dog are happy.', 'The dogs is happy.', 'She are in class.', 'They is in class.'],
           test: [
             { text: 'The cat is sleeping.', cat: 'yes' },
-            { text: 'The cats are sleeping.', cat: 'no' },
-            { text: 'He is my friend.', cat: 'yes' },
-            { text: 'We are best friends.', cat: 'no' }
+            { text: 'The cats is sleeping.', cat: 'no' },
+            { text: 'We are best friends.', cat: 'yes' },
+            { text: 'He are my friend.', cat: 'no' }
           ],
           q: 'When do we use "is" instead of "are"?',
           opts: ['When talking about ONE person, animal, or thing.', 'When talking about two or more things.', 'Only after the word "they".'],
@@ -530,46 +531,46 @@
         },
         {
           id: 'g3', short: '3. -ing (Now)', title: 'Concept 3: Happening Right Now (-ing)',
-          prompt: 'Look at the verbs in ✅ YES vs. ❌ NO. When are these actions happening?',
-          yes: ['She is reading now.', 'They are playing outside.', 'I am eating lunch.'],
-          no: ['She reads every day.', 'They play after school.', 'I eat lunch at noon.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) when talking about right now!',
+          yes: ['She is reading now.', 'They are playing now.', 'I am eating lunch now.', 'He is running now.'],
+          no: ['She reading now.', 'They is playing now.', 'I are eating lunch now.', 'He am running now.'],
           test: [
-            { text: 'He is running right now.', cat: 'yes' },
-            { text: 'He runs every morning.', cat: 'no' },
-            { text: 'We are drawing pictures.', cat: 'yes' },
-            { text: 'We draw in art class.', cat: 'no' }
+            { text: 'We are drawing right now.', cat: 'yes' },
+            { text: 'We drawing right now.', cat: 'no' },
+            { text: 'The baby is sleeping now.', cat: 'yes' },
+            { text: 'The baby are sleeping now.', cat: 'no' }
           ],
           q: 'What do sentences with "am / is / are + -ing" show?',
-          opts: ['An action happening RIGHT NOW.', 'Something that happened last year.', 'The name of a place.'],
+          opts: ['An action happening RIGHT NOW (with am, is, or are).', 'Something that happened last year.', 'The name of a place.'],
           ans: 0,
-          rule: 'Rule Discovered: Use "am / is / are + verb-ing" for actions happening RIGHT NOW (She is reading)!'
+          rule: 'Rule Discovered: Use "am / is / are + verb-ing" for actions happening RIGHT NOW (She is reading, We are drawing)!'
         },
         {
           id: 'g4', short: '4. Present -s', title: 'Concept 4: Simple Present "-s"',
-          prompt: 'Notice the ending "-s" on the action word in ✅ YES!',
-          yes: ['He walks to school.', 'She likes apples.', 'The bird sings loudly.'],
-          no: ['I walk to school.', 'They like apples.', 'The birds sing loudly.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect). Who needs "-s" on the action word?',
+          yes: ['He walks to school.', 'I walk to school.', 'She likes apples.', 'They like apples.'],
+          no: ['He walk to school.', 'I walks to school.', 'She like apples.', 'They likes apples.'],
           test: [
             { text: 'Mia reads a book.', cat: 'yes' },
-            { text: 'We read a book.', cat: 'no' },
-            { text: 'The puppy jumps high.', cat: 'yes' },
-            { text: 'You jump very high.', cat: 'no' }
+            { text: 'Mia read a book.', cat: 'no' },
+            { text: 'We read a book.', cat: 'yes' },
+            { text: 'We reads a book.', cat: 'no' }
           ],
           q: 'When do we add "-s" to the verb in simple present?',
           opts: ['After "he", "she", "it", or ONE person’s name.', 'After "I", "you", "we", or "they".', 'Only in questions.'],
           ans: 0,
-          rule: 'Rule Discovered: Add "-s" to the verb after "he, she, it" or ONE person (He walks, Mia reads)!'
+          rule: 'Rule Discovered: Add "-s" to the verb after "he, she, it" or ONE person (He walks, Mia reads)—not after I, you, we, they!'
         },
         {
           id: 'g5', short: '5. have vs. has', title: 'Concept 5: "has" vs. "have"',
-          prompt: 'Compare who uses "has" in ✅ YES and who uses "have" in ❌ NO.',
-          yes: ['She has a blue backpack.', 'The cat has green eyes.', 'Leo has two pencils.'],
-          no: ['I have a blue backpack.', 'Cats have sharp claws.', 'We have two pencils.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect). Who uses "has" vs. "have"?',
+          yes: ['She has a blue bag.', 'I have a blue bag.', 'Leo has two pencils.', 'We have two pencils.'],
+          no: ['She have a blue bag.', 'I has a blue bag.', 'Leo have two pencils.', 'We has two pencils.'],
           test: [
             { text: 'He has a red bike.', cat: 'yes' },
-            { text: 'They have red bikes.', cat: 'no' },
-            { text: 'My sister has a doll.', cat: 'yes' },
-            { text: 'You have a nice smile.', cat: 'no' }
+            { text: 'He have a red bike.', cat: 'no' },
+            { text: 'They have red bikes.', cat: 'yes' },
+            { text: 'They has red bikes.', cat: 'no' }
           ],
           q: 'When do we use "has" instead of "have"?',
           opts: ['With "he", "she", "it", or ONE person/thing.', 'With "I", "you", "we", or "they".', 'Only before action words.'],
@@ -578,62 +579,62 @@
         },
         {
           id: 'g6', short: '6. Past -ed', title: 'Concept 6: Past Tense "-ed"',
-          prompt: 'Listen to the "-ed" ending in ✅ YES. When did it happen?',
-          yes: ['Yesterday I walked home.', 'She played with her dog.', 'We painted a rainbow.'],
-          no: ['Today I walk home.', 'She plays with her dog.', 'We paint a rainbow.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) when talking about yesterday!',
+          yes: ['Yesterday I walked home.', 'Yesterday she played.', 'Yesterday we painted.', 'Yesterday he jumped.'],
+          no: ['Yesterday I walk home.', 'Yesterday she play.', 'Yesterday we paint.', 'Yesterday he jump.'],
           test: [
-            { text: 'He jumped over the log.', cat: 'yes' },
-            { text: 'He jumps over the log.', cat: 'no' },
-            { text: 'We cleaned our desks.', cat: 'yes' },
-            { text: 'We clean our desks.', cat: 'no' }
+            { text: 'Yesterday we cleaned our desks.', cat: 'yes' },
+            { text: 'Yesterday we clean our desks.', cat: 'no' },
+            { text: 'Yesterday he helped his mom.', cat: 'yes' },
+            { text: 'Yesterday he help his mom.', cat: 'no' }
           ],
           q: 'What does the "-ed" ending on a verb show?',
           opts: ['The action happened in the PAST (yesterday, before).', 'There are two people.', 'The sentence is a question.'],
           ans: 0,
-          rule: 'Rule Discovered: Add "-ed" to regular verbs to show the PAST (Yesterday I walked, She played)!'
+          rule: 'Rule Discovered: Add "-ed" to regular verbs to show the PAST (Yesterday I walked, Yesterday she played)!'
         },
         {
           id: 'g7', short: '7. There is/are', title: 'Concept 7: "There is" vs. "There are"',
-          prompt: 'Count how many things are in ✅ YES vs. ❌ NO!',
-          yes: ['There is one sun.', 'There is a book on the desk.', 'There is an apple in my bag.'],
-          no: ['There are many stars.', 'There are books on the desk.', 'There are two apples in my bag.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) when counting things!',
+          yes: ['There is one sun.', 'There are many stars.', 'There is a book here.', 'There are two apples here.'],
+          no: ['There are one sun.', 'There is many stars.', 'There are a book here.', 'There is two apples here.'],
           test: [
-            { text: 'There is a pencil here.', cat: 'yes' },
-            { text: 'There are five pencils here.', cat: 'no' },
-            { text: 'There is a frog in the pond.', cat: 'yes' },
-            { text: 'There are frogs in the pond.', cat: 'no' }
+            { text: 'There is a pencil on the desk.', cat: 'yes' },
+            { text: 'There are a pencil on the desk.', cat: 'no' },
+            { text: 'There are five pencils here.', cat: 'yes' },
+            { text: 'There is five pencils here.', cat: 'no' }
           ],
           q: 'What do sentences with "There is" vs. "There are" show?',
           opts: ['"There is" is for ONE thing; "There are" is for TWO OR MORE.', '"There is" is for far away places.', '"There are" is only for people.'],
           ans: 0,
-          rule: 'Rule Discovered: Use "There is" for ONE (There is a book) and "There are" for TWO OR MORE (There are five pencils)!'
+          rule: 'Rule Discovered: Use "There is" for ONE (There is a pencil) and "There are" for TWO OR MORE (There are five pencils)!'
         },
         {
           id: 'g8', short: '8. in / on / under', title: 'Concept 8: Location Words (in, on, under)',
-          prompt: 'Look at the underlined words in ✅ YES. What do they tell us?',
-          yes: ['The cat is in the box.', 'The cup is on the table.', 'The ball is under the chair.'],
-          no: ['The cat is happy.', 'The cup is blue.', 'The ball is round.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) sentences about where things are!',
+          yes: ['The fish is in the bowl.', 'The cup is on the table.', 'The shoes are under the bed.', 'My pencils are in my bag.'],
+          no: ['The fish is on the bowl.', 'The cup is in the table.', 'The shoes are in the bed.', 'My pencils are under my bag.'],
           test: [
-            { text: 'My shoes are under the bed.', cat: 'yes' },
-            { text: 'My shoes are brand new.', cat: 'no' },
-            { text: 'The fish is in the bowl.', cat: 'yes' },
-            { text: 'The fish is orange.', cat: 'no' }
+            { text: 'The apple is on the plate.', cat: 'yes' },
+            { text: 'The apple is in the plate.', cat: 'no' },
+            { text: 'The ball is under the chair.', cat: 'yes' },
+            { text: 'The ball is in the chair.', cat: 'no' }
           ],
           q: 'What do position words "in", "on", and "under" show?',
           opts: ['WHERE something is (inside, on top, or below).', 'WHEN something happened.', 'HOW someone feels.'],
           ans: 0,
-          rule: 'Rule Discovered: Prepositions like "in" (inside), "on" (on top), and "under" (below) tell WHERE something is!'
+          rule: 'Rule Discovered: Prepositions like "in" (inside), "on" (on top), and "under" (below) tell exact LOCATION!'
         },
         {
           id: 'g9', short: '9. don’t / doesn’t', title: 'Concept 9: "doesn’t" vs. "don’t"',
-          prompt: 'Compare who uses "doesn’t" in ✅ YES vs. "don’t" in ❌ NO.',
-          yes: ['She doesn’t like rain.', 'He doesn’t have a pet.', 'The bus doesn’t stop here.'],
-          no: ['I don’t like rain.', 'They don’t have a pet.', 'We don’t stop here.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect). Who uses "doesn’t" vs. "don’t"?',
+          yes: ['She doesn’t like rain.', 'I don’t like rain.', 'He doesn’t have a pet.', 'They don’t have a pet.'],
+          no: ['She don’t like rain.', 'I doesn’t like rain.', 'He don’t have a pet.', 'They doesn’t have a pet.'],
           test: [
             { text: 'Leo doesn’t eat spicy food.', cat: 'yes' },
-            { text: 'We don’t eat spicy food.', cat: 'no' },
-            { text: 'It doesn’t rain today.', cat: 'yes' },
-            { text: 'You don’t need a coat.', cat: 'no' }
+            { text: 'Leo don’t eat spicy food.', cat: 'no' },
+            { text: 'We don’t eat spicy food.', cat: 'yes' },
+            { text: 'We doesn’t eat spicy food.', cat: 'no' }
           ],
           q: 'When do we use "doesn’t" instead of "don’t"?',
           opts: ['With "he", "she", "it", or ONE person.', 'With "I", "you", "we", or "they".', 'Only in positive sentences.'],
@@ -642,14 +643,14 @@
         },
         {
           id: 'g10', short: '10. Do / Does ?', title: 'Concept 10: Questions with "Does" vs. "Do"',
-          prompt: 'Look at the first word of each question in ✅ YES vs. ❌ NO.',
-          yes: ['Does she play soccer?', 'Does he ride the bus?', 'Does the dog bark?'],
-          no: ['Do you play soccer?', 'Do they ride the bus?', 'Do the dogs bark?'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) questions!',
+          yes: ['Does she play soccer?', 'Do you play soccer?', 'Does he ride the bus?', 'Do they ride the bus?'],
+          no: ['Do she play soccer?', 'Does you play soccer?', 'Do he ride the bus?', 'Does they ride the bus?'],
           test: [
             { text: 'Does Mia like music?', cat: 'yes' },
-            { text: 'Do we have music today?', cat: 'no' },
-            { text: 'Does it snow in winter?', cat: 'yes' },
-            { text: 'Do you see the snow?', cat: 'no' }
+            { text: 'Do Mia like music?', cat: 'no' },
+            { text: 'Do we have music today?', cat: 'yes' },
+            { text: 'Does we have music today?', cat: 'no' }
           ],
           q: 'When do we start a question with "Does" instead of "Do"?',
           opts: ['When asking about "he", "she", "it", or ONE person.', 'When asking about "you", "we", or "they".', 'When asking what time it is.'],
@@ -658,14 +659,14 @@
         },
         {
           id: 'g11', short: '11. Pronouns (They)', title: 'Concept 11: Using "They" for Two or More',
-          prompt: 'Compare ✅ YES (plural) with ❌ NO (one person or thing).',
-          yes: ['Sam and Mia run. They are fast.', 'The apples are red. They are sweet.', 'My friends are here. They smile.'],
-          no: ['Sam runs. He is fast.', 'The apple is red. It is sweet.', 'Mia is here. She smiles.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) pronouns for two or more!',
+          yes: ['Sam and Mia run. They are fast.', 'The apples are red. They are sweet.', 'Sam runs. He is fast.', 'The apple is red. It is sweet.'],
+          no: ['Sam and Mia run. He are fast.', 'The apples are red. It are sweet.', 'Sam runs. They is fast.', 'The apple is red. They is sweet.'],
           test: [
             { text: 'The birds fly. They are high.', cat: 'yes' },
-            { text: 'The bird flies. It is high.', cat: 'no' },
-            { text: 'Ben and I are ready. They wave.', cat: 'yes' },
-            { text: 'Ben is ready. He waves.', cat: 'no' }
+            { text: 'The birds fly. It are high.', cat: 'no' },
+            { text: 'Mia is here. She smiles.', cat: 'yes' },
+            { text: 'Mia is here. They smiles.', cat: 'no' }
           ],
           q: 'Which pronoun replaces two or more people or things?',
           opts: ['"They" (plural).', '"He" or "She".', '"It".'],
@@ -674,14 +675,14 @@
         },
         {
           id: 'g12', short: '12. Word Order', title: 'Concept 12: Describing Words Before Nouns',
-          prompt: 'Look at the order of the color/size word and the object in ✅ YES!',
-          yes: ['I see a red car.', 'She has a big dog.', 'We live in a white house.'],
-          no: ['I see a car.', 'She has a dog.', 'We live in a house.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) word order in English!',
+          yes: ['I see a red car.', 'She has a big dog.', 'We live in a white house.', 'He wears a blue shirt.'],
+          no: ['I see a car red.', 'She has a dog big.', 'We live in a house white.', 'He wears a shirt blue.'],
           test: [
-            { text: 'He wears a blue shirt.', cat: 'yes' },
-            { text: 'He wears a shirt.', cat: 'no' },
             { text: 'Look at the tall tree.', cat: 'yes' },
-            { text: 'Look at the tree.', cat: 'no' }
+            { text: 'Look at the tree tall.', cat: 'no' },
+            { text: 'She eats a sweet apple.', cat: 'yes' },
+            { text: 'She eats an apple sweet.', cat: 'no' }
           ],
           q: 'Where does the adjective (describing word) go in English?',
           opts: ['BEFORE the noun (a red car, a tall tree).', 'AFTER the noun (a car red).', 'Always at the end of a sentence.'],
@@ -692,14 +693,14 @@
       older: [
         {
           id: 'g1', short: '1. a vs. an', title: 'Concept 1: Indefinite Articles "a" vs. "an"',
-          prompt: 'Tap each sentence to listen. Why do the ✅ YES sentences use "an"?',
-          yes: ['She sent an email.', 'He waited for an hour.', 'We need an umbrella.'],
-          no: ['She sent a letter.', 'He waited for a minute.', 'We need a jacket.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect). When do we use "an" vs. "a"?',
+          yes: ['She sent an email.', 'She sent a letter.', 'We need an umbrella.', 'We need a jacket.'],
+          no: ['She sent a email.', 'She sent an letter.', 'We need a umbrella.', 'We need an jacket.'],
           test: [
             { text: 'I have an appointment today.', cat: 'yes' },
-            { text: 'I have a meeting today.', cat: 'no' },
-            { text: 'Please bring an ID card.', cat: 'yes' },
-            { text: 'Please bring a notebook.', cat: 'no' }
+            { text: 'I have a appointment today.', cat: 'no' },
+            { text: 'Please bring a notebook.', cat: 'yes' },
+            { text: 'Please bring a ID card.', cat: 'no' }
           ],
           q: 'When do we use "an" instead of "a"?',
           opts: ['Before a word starting with a vowel sound (a, e, i, o, u).', 'Before any long word.', 'Only at the end of a question.'],
@@ -708,14 +709,14 @@
         },
         {
           id: 'g2', short: '2. is vs. are', title: 'Concept 2: Subject-Verb "is" vs. "are"',
-          prompt: 'Compare ✅ YES and ❌ NO. Which subjects take "is" vs. "are"?',
-          yes: ['The bus is late.', 'Elena is a student.', 'This form is complete.'],
-          no: ['The buses are late.', 'They are students.', 'These forms are complete.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect). Which subjects take "is" vs. "are"?',
+          yes: ['The bus is late.', 'The buses are late.', 'Elena is a student.', 'They are students.'],
+          no: ['The bus are late.', 'The buses is late.', 'Elena are a student.', 'They is students.'],
           test: [
             { text: 'The library is open.', cat: 'yes' },
-            { text: 'The stores are open.', cat: 'no' },
-            { text: 'My schedule is ready.', cat: 'yes' },
-            { text: 'Our schedules are ready.', cat: 'no' }
+            { text: 'The libraries is open.', cat: 'no' },
+            { text: 'Our schedules are ready.', cat: 'yes' },
+            { text: 'My schedule are ready.', cat: 'no' }
           ],
           q: 'When do we use "is" instead of "are"?',
           opts: ['When talking about ONE person, place, or thing.', 'When talking about two or more things.', 'Only after the word "they".'],
@@ -724,30 +725,30 @@
         },
         {
           id: 'g3', short: '3. -ing (Now)', title: 'Concept 3: Present Continuous (-ing)',
-          prompt: 'Compare ✅ YES (happening right now) with ❌ NO (daily routine).',
-          yes: ['Omar is studying now.', 'We are waiting for the train.', 'I am writing an email.'],
-          no: ['Omar studies every night.', 'We wait for the train daily.', 'I write emails at work.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) when describing an action right now!',
+          yes: ['Omar is studying now.', 'We are waiting for the train.', 'I am writing an email now.', 'They are working this shift.'],
+          no: ['Omar studying now.', 'We is waiting for the train.', 'I are writing an email now.', 'They am working this shift.'],
           test: [
-            { text: 'She is checking her schedule.', cat: 'yes' },
-            { text: 'She checks her schedule daily.', cat: 'no' },
-            { text: 'They are working this shift.', cat: 'yes' },
-            { text: 'They work five days a week.', cat: 'no' }
+            { text: 'She is checking her schedule now.', cat: 'yes' },
+            { text: 'She checking her schedule now.', cat: 'no' },
+            { text: 'We are reviewing our notes.', cat: 'yes' },
+            { text: 'We is reviewing our notes.', cat: 'no' }
           ],
           q: 'What do sentences with "am / is / are + -ing" show?',
-          opts: ['An action happening RIGHT NOW.', 'Something that happened last year.', 'The name of a place.'],
+          opts: ['An action happening RIGHT NOW (with am, is, or are).', 'Something that happened last year.', 'The name of a place.'],
           ans: 0,
           rule: 'Rule Discovered: Use "am / is / are + verb-ing" for actions in progress RIGHT NOW (Omar is studying)!'
         },
         {
           id: 'g4', short: '4. Present -s', title: 'Concept 4: Third-Person Singular "-s"',
-          prompt: 'Notice the "-s" ending on the verb in ✅ YES vs. ❌ NO.',
-          yes: ['She works at a clinic.', 'He takes the morning bus.', 'The train arrives at six.'],
-          no: ['I work at a clinic.', 'They take the morning bus.', 'The trains arrive at six.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) in simple present tense!',
+          yes: ['She works at a clinic.', 'I work at a clinic.', 'He takes the morning bus.', 'They take the morning bus.'],
+          no: ['She work at a clinic.', 'I works at a clinic.', 'He take the morning bus.', 'They takes the morning bus.'],
           test: [
             { text: 'Carlos speaks two languages.', cat: 'yes' },
-            { text: 'We speak two languages.', cat: 'no' },
-            { text: 'The store opens at nine.', cat: 'yes' },
-            { text: 'You open the door early.', cat: 'no' }
+            { text: 'Carlos speak two languages.', cat: 'no' },
+            { text: 'We speak two languages.', cat: 'yes' },
+            { text: 'We speaks two languages.', cat: 'no' }
           ],
           q: 'When do we add "-s" to the verb in simple present?',
           opts: ['After "he", "she", "it", or ONE person’s name.', 'After "I", "you", "we", or "they".', 'Only in questions.'],
@@ -756,14 +757,14 @@
         },
         {
           id: 'g5', short: '5. have vs. has', title: 'Concept 5: "has" vs. "have"',
-          prompt: 'Compare which subjects use "has" in ✅ YES vs. "have" in ❌ NO.',
-          yes: ['She has a driver’s license.', 'The office has a printer.', 'Dina has two classes.'],
-          no: ['I have a driver’s license.', 'Offices have printers.', 'We have two classes.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) uses of "has" and "have"!',
+          yes: ['She has a driver’s license.', 'I have a driver’s license.', 'The office has a printer.', 'We have two classes.'],
+          no: ['She have a driver’s license.', 'I has a driver’s license.', 'The office have a printer.', 'We has two classes.'],
           test: [
             { text: 'He has a valid passport.', cat: 'yes' },
-            { text: 'They have valid passports.', cat: 'no' },
-            { text: 'The room has three desks.', cat: 'yes' },
-            { text: 'You have a great question.', cat: 'no' }
+            { text: 'He have a valid passport.', cat: 'no' },
+            { text: 'They have valid passports.', cat: 'yes' },
+            { text: 'They has valid passports.', cat: 'no' }
           ],
           q: 'When do we use "has" instead of "have"?',
           opts: ['With "he", "she", "it", or ONE person/thing.', 'With "I", "you", "we", or "they".', 'Only before action words.'],
@@ -772,14 +773,14 @@
         },
         {
           id: 'g6', short: '6. Past -ed', title: 'Concept 6: Regular Past Tense "-ed"',
-          prompt: 'Listen to the "-ed" ending in ✅ YES. When did these events happen?',
-          yes: ['Yesterday I finished the form.', 'She worked late last night.', 'We visited the museum.'],
-          no: ['Today I finish the form.', 'She works late on Fridays.', 'We visit the museum often.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) sentences about yesterday!',
+          yes: ['Yesterday I finished the form.', 'Yesterday she worked late.', 'Yesterday we visited the lab.', 'Yesterday he checked his email.'],
+          no: ['Yesterday I finish the form.', 'Yesterday she work late.', 'Yesterday we visit the lab.', 'Yesterday he check his email.'],
           test: [
-            { text: 'He checked his email earlier.', cat: 'yes' },
-            { text: 'He checks his email daily.', cat: 'no' },
-            { text: 'We walked to the station.', cat: 'yes' },
-            { text: 'We walk to the station.', cat: 'no' }
+            { text: 'Yesterday we walked to the station.', cat: 'yes' },
+            { text: 'Yesterday we walk to the station.', cat: 'no' },
+            { text: 'Yesterday she signed the paper.', cat: 'yes' },
+            { text: 'Yesterday she sign the paper.', cat: 'no' }
           ],
           q: 'What does the "-ed" ending on a verb show?',
           opts: ['The action happened in the PAST (yesterday, before).', 'There are two people.', 'The sentence is a question.'],
@@ -788,14 +789,14 @@
         },
         {
           id: 'g7', short: '7. There is/are', title: 'Concept 7: "There is" vs. "There are"',
-          prompt: 'Compare singular items in ✅ YES with plural items in ❌ NO.',
-          yes: ['There is a bus stop nearby.', 'There is one empty seat.', 'There is an exit on the left.'],
-          no: ['There are two bus stops nearby.', 'There are many empty seats.', 'There are exits on both sides.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) uses of "There is" vs. "There are"!',
+          yes: ['There is a bus stop nearby.', 'There are two bus stops nearby.', 'There is one empty seat.', 'There are many empty seats.'],
+          no: ['There are a bus stop nearby.', 'There is two bus stops nearby.', 'There are one empty seat.', 'There is many empty seats.'],
           test: [
             { text: 'There is a computer in the lab.', cat: 'yes' },
-            { text: 'There are twenty computers here.', cat: 'no' },
-            { text: 'There is a message for you.', cat: 'yes' },
-            { text: 'There are messages for you.', cat: 'no' }
+            { text: 'There are a computer in the lab.', cat: 'no' },
+            { text: 'There are twenty computers here.', cat: 'yes' },
+            { text: 'There is twenty computers here.', cat: 'no' }
           ],
           q: 'What do sentences with "There is" vs. "There are" show?',
           opts: ['"There is" is for ONE thing; "There are" is for TWO OR MORE.', '"There is" is for far away places.', '"There are" is only for people.'],
@@ -804,14 +805,14 @@
         },
         {
           id: 'g8', short: '8. in / on / under', title: 'Concept 8: Prepositions of Place (in, on, under)',
-          prompt: 'Look at the location prepositions in ✅ YES vs. adjectives in ❌ NO.',
-          yes: ['Your card is in your wallet.', 'The keys are on the counter.', 'The bag is under the desk.'],
-          no: ['Your card is important.', 'The keys are silver.', 'The bag is heavy.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) location prepositions!',
+          yes: ['Your card is in your wallet.', 'The keys are on the counter.', 'The bag is under the desk.', 'My pen is in my pocket.'],
+          no: ['Your card is on your wallet.', 'The keys are in the counter.', 'The bag is in the desk.', 'My pen is under my pocket.'],
           test: [
             { text: 'The folder is on the shelf.', cat: 'yes' },
-            { text: 'The folder is yellow.', cat: 'no' },
-            { text: 'My pen is in my pocket.', cat: 'yes' },
-            { text: 'My pen is brand new.', cat: 'no' }
+            { text: 'The folder is in the shelf.', cat: 'no' },
+            { text: 'My shoes are under the chair.', cat: 'yes' },
+            { text: 'My shoes are in the chair.', cat: 'no' }
           ],
           q: 'What do position words "in", "on", and "under" show?',
           opts: ['WHERE something is (inside, on top, or below).', 'WHEN something happened.', 'HOW someone feels.'],
@@ -820,14 +821,14 @@
         },
         {
           id: 'g9', short: '9. don’t / doesn’t', title: 'Concept 9: Negative "doesn’t" vs. "don’t"',
-          prompt: 'Compare who uses "doesn’t" in ✅ YES vs. "don’t" in ❌ NO.',
-          yes: ['She doesn’t drive to work.', 'He doesn’t need a receipt.', 'The office doesn’t open early.'],
-          no: ['I don’t drive to work.', 'They don’t need a receipt.', 'We don’t open early.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) negative sentences!',
+          yes: ['She doesn’t drive to work.', 'I don’t drive to work.', 'He doesn’t need a receipt.', 'They don’t need a receipt.'],
+          no: ['She don’t drive to work.', 'I doesn’t drive to work.', 'He don’t need a receipt.', 'They doesn’t need a receipt.'],
           test: [
             { text: 'Sara doesn’t work on Sundays.', cat: 'yes' },
-            { text: 'We don’t work on Sundays.', cat: 'no' },
-            { text: 'This bus doesn’t go downtown.', cat: 'yes' },
-            { text: 'You don’t need to wait.', cat: 'no' }
+            { text: 'Sara don’t work on Sundays.', cat: 'no' },
+            { text: 'We don’t work on Sundays.', cat: 'yes' },
+            { text: 'We doesn’t work on Sundays.', cat: 'no' }
           ],
           q: 'When do we use "doesn’t" instead of "don’t"?',
           opts: ['With "he", "she", "it", or ONE person.', 'With "I", "you", "we", or "they".', 'Only in positive sentences.'],
@@ -836,14 +837,14 @@
         },
         {
           id: 'g10', short: '10. Do / Does ?', title: 'Concept 10: Yes/No Questions ("Does" vs. "Do")',
-          prompt: 'Look at the auxiliary verb starting each question in ✅ YES vs. ❌ NO.',
-          yes: ['Does she live near campus?', 'Does he have the address?', 'Does the train stop here?'],
-          no: ['Do you live near campus?', 'Do they have the address?', 'Do the trains stop here?'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) questions!',
+          yes: ['Does she live near campus?', 'Do you live near campus?', 'Does he have the address?', 'Do they have the address?'],
+          no: ['Do she live near campus?', 'Does you live near campus?', 'Do he have the address?', 'Does they have the address?'],
           test: [
             { text: 'Does Omar study English?', cat: 'yes' },
-            { text: 'Do we have homework tonight?', cat: 'no' },
-            { text: 'Does this ticket include transfers?', cat: 'yes' },
-            { text: 'Do you need a transfer?', cat: 'no' }
+            { text: 'Do Omar study English?', cat: 'no' },
+            { text: 'Do we have homework tonight?', cat: 'yes' },
+            { text: 'Does we have homework tonight?', cat: 'no' }
           ],
           q: 'When do we start a question with "Does" instead of "Do"?',
           opts: ['When asking about "he", "she", "it", or ONE person.', 'When asking about "you", "we", or "they".', 'When asking what time it is.'],
@@ -852,14 +853,14 @@
         },
         {
           id: 'g11', short: '11. Pronouns (They)', title: 'Concept 11: Plural Subject Pronoun "They"',
-          prompt: 'Compare ✅ YES (plural nouns → They) with ❌ NO (singular nouns).',
-          yes: ['Ana and Kim arrived. They are early.', 'The forms are ready. They are signed.', 'My coworkers help. They are kind.'],
-          no: ['Ana arrived. She is early.', 'The form is ready. It is signed.', 'My coworker helps. He is kind.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) subject pronouns!',
+          yes: ['Ana and Kim arrived. They are early.', 'The forms are ready. They are signed.', 'Ana arrived. She is early.', 'The form is ready. It is signed.'],
+          no: ['Ana and Kim arrived. She are early.', 'The forms are ready. It are signed.', 'Ana arrived. They is early.', 'The form is ready. They is signed.'],
           test: [
             { text: 'The students passed. They studied hard.', cat: 'yes' },
-            { text: 'The student passed. She studied hard.', cat: 'no' },
-            { text: 'The buses are clean. They run on time.', cat: 'yes' },
-            { text: 'The bus is clean. It runs on time.', cat: 'no' }
+            { text: 'The students passed. He studied hard.', cat: 'no' },
+            { text: 'The bus is clean. It runs on time.', cat: 'yes' },
+            { text: 'The bus is clean. They runs on time.', cat: 'no' }
           ],
           q: 'Which pronoun replaces two or more people or things?',
           opts: ['"They" (plural).', '"He" or "She".', '"It".'],
@@ -868,14 +869,14 @@
         },
         {
           id: 'g12', short: '12. Word Order', title: 'Concept 12: Adjective + Noun Word Order',
-          prompt: 'Compare sentences with an adjective before the noun in ✅ YES vs. ❌ NO.',
-          yes: ['Please sign the blue form.', 'She found a quiet room.', 'He bought a monthly pass.'],
-          no: ['Please sign the form.', 'She found a room.', 'He bought a pass.'],
+          prompt: 'Compare ✅ YES (correct) and ❌ NO (incorrect) word order in English!',
+          yes: ['Please sign the blue form.', 'She found a quiet room.', 'He bought a monthly pass.', 'Take the express train.'],
+          no: ['Please sign the form blue.', 'She found a room quiet.', 'He bought a pass monthly.', 'Take the train express.'],
           test: [
-            { text: 'Take the express train.', cat: 'yes' },
-            { text: 'Take the train.', cat: 'no' },
             { text: 'Bring a valid ID.', cat: 'yes' },
-            { text: 'Bring an ID.', cat: 'no' }
+            { text: 'Bring an ID valid.', cat: 'no' },
+            { text: 'Open the red folder.', cat: 'yes' },
+            { text: 'Open the folder red.', cat: 'no' }
           ],
           q: 'Where does the adjective (describing word) go in English?',
           opts: ['BEFORE the noun (blue form, express train).', 'AFTER the noun (form blue).', 'Always at the end of a sentence.'],
